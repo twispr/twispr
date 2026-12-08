@@ -1,81 +1,34 @@
-# 👋 Hi, I'm Julien — aka `@twispr`
+<a href="https://github.com/twispr/twispr/issues/new?title=Deploy%20to%20production&amp;body=You%20are%20about%20to%20deploy%20to%20production.%0A%0AIt%20is%20Friday%2C%2017%3A59.%20The%20tests%20are%20somewhere.%20Probably.%0A%0APress%20%2A%2ACreate%2A%2A%20to%20ship.%20Don%27t%20change%20anything%2C%20the%20bot%20only%20reads%20the%20title.%0AYour%20postmortem%20arrives%20in%20about%20thirty%20seconds."><img src="assets/status.svg?v=0" width="100%" alt="Status of twispr/production: All systems operational. Uptime 100.00% over 0 deploys."></a>
 
-```
-❯ boot twispr
-🧬 Loading caffeine module... done
-🧠 Spawning ideas... done
-🚀 Compiling side projects... done
-✨ Ready to ship weird things on the web
-```
+<p align="center">
+  <a href="https://github.com/twispr/twispr/issues/new?title=Deploy%20to%20production&amp;body=You%20are%20about%20to%20deploy%20to%20production.%0A%0AIt%20is%20Friday%2C%2017%3A59.%20The%20tests%20are%20somewhere.%20Probably.%0A%0APress%20%2A%2ACreate%2A%2A%20to%20ship.%20Don%27t%20change%20anything%2C%20the%20bot%20only%20reads%20the%20title.%0AYour%20postmortem%20arrives%20in%20about%20thirty%20seconds."><img src="assets/deploy.svg" width="360" alt="Deploy to production"></a>
+</p>
 
-_“Possibly human. Definitely dev.”_
+<p align="center">
+  It's Friday, 17:59. Press the button, create the issue, and GitHub Actions ships it to my production.<br>
+  A bot replies with the postmortem about thirty seconds later. The status page remembers who did it.
+</p>
 
-I'm a web developer who likes his code clean, his tools sharp, and his snacks crunchy.
-I work with modern stacks (think: Symfony, Nuxt, Tailwind, TypeScript...) and I love building custom, human-focused digital things that actually work — and look damn good doing it.
+## Recent deploys
 
----
+Nobody has deployed yet. Be the first to break it.
 
-## 🎮 Current status:
 
-- 🧱 Full-stack web tinkerer
-- 🏠 Based in France (where the bread is better than your CDN)
-- 🧪 Co-founder of [twini](https://github.com/agence-twini) — a digital lab with pixels and purpose
-- 🛠️ Writing code that looks better than my handwriting
-- 💡 Building tools nobody asked for, but everybody ends up using
+## Who runs this production
 
----
+I'm Julien, a web developer in the south of France, near Perpignan. I build with Symfony, Turbo, Stimulus, Vue and Tailwind, and I run the code side of [twini](https://agencetwini.fr), a small agency. I keep PHP 8.0 to 8.5 installed because old projects never die, and I look after my own servers.
 
-## 🔍 Debugging my personality with:
+For the record, I never deploy on Fridays. This repository is the exception.
 
-```js
-const profile = {
-  skills: ['Nuxt', 'Vue', 'Astro', 'Symfony', 'Tailwind', 'TypeScript', 'Stimulus', 'Turbo'],
-  traits: ['debugger whisperer', 'pixel perfectionist', 'terminal romantic'],
-  weaknesses: ['dark mode bias', 'coffee overclocking'],
-  motto: 'Who controls the Internet, controls the World...'
-};
-```
+<details>
+<summary>How it works</summary>
 
----
+The button opens a prefilled issue. A [GitHub Actions workflow](.github/workflows/production.yml) picks it up and runs [`bin/deploy`](bin/deploy), plain PHP 8.3 with no dependencies. It rolls the outcome, commits the new state of production, posts the postmortem and closes the issue.
 
-## 🧠 Knowledge & chaos
+The odds are fixed: shipped 38%, rolled back 27%, incident 23%, outage 10%, miracle 2%. One deploy per person every two minutes.
 
-```bash
-❯ npx create-app --template custom --auth symfony --front nuxt
-✔ looks good
-✔ deploys fast
-✔ made with care
-```
+The status page is an SVG rebuilt on every deploy. It loads no font: each letter is a Geist Mono outline drawn once and placed with `<use>`, so it looks the same on every machine.
 
-I don’t do boilerplates. I **boil the plate**, forge a better one, then publish it in open source for fun.
+</details>
 
----
-
-## 🧌 Fun (but mostly true) facts
-
-- I once renamed a file 8 times to find the perfect name. Twice.
-- I see semicolons in my dreams.
-- I like my UI like I like my jokes: **snappy**.
-- I’ve made a CLI just to launch my coffee machine (yes, really).
-- I believe every repo deserves a `README.md` that slaps.
-
----
-
-## 🧿 Summon me
-
-```bash
-$ curl -s https://twispr.sh | bash
-# Boom. Instant style.
-```
-
-- 🌐 [twini](https://agencetwini.fr)
-- ✉️ coucou@agencetwini.fr
-- 🧠 Possibly lurking in a dark-themed terminal near you
-
----
-
-> “Don’t ask me what I’m working on — you’ll get a 30-minute demo and a repo link.”
-
-—
-
-**twispr // code, jokes, caffeine, repeat.**
+Say hi at coucou@agencetwini.fr.
