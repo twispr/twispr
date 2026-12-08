@@ -1,8 +1,27 @@
 {
-    "total": 0,
-    "downtime": 0,
-    "sinceIncident": 0,
-    "outcomes": {},
-    "blame": {},
-    "recent": []
+    "total": 1,
+    "downtime": 9,
+    "sinceIncident": 1,
+    "outcomes": {
+        "rolled-back": 1
+    },
+    "blame": {
+        "twispr": {
+            "downtime": 9,
+            "deploys": 1,
+            "incidents": 0
+        }
+    },
+    "recent": [
+        {
+            "number": 1,
+            "user": "twispr",
+            "outcome": "rolled-back",
+            "cause": "CI runs PHP 8.5. The server still runs 7.4.",
+            "downtime": 9,
+            "usersAffected": 284,
+            "issue": 2,
+            "at": "2026-12-08T16:25:03+00:00"
+        }
+    ]
 }
