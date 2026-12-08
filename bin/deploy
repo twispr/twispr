@@ -1,0 +1,115 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Random\Engine\Mt19937;
+use Random\Randomizer;
+use Twispr\Production\Postmortem;
+use Twispr\Production\Production;
+use Twispr\Production\Readme;
+use Twispr\Production\Svg\DeployButton;
+use Twispr\Production\Svg\StatusCard;
+
+spl_autoload_register(function (string $class): void {
+    $prefix = 'Twispr\\Production\\';
+    if (str_starts_with($class, $prefix)) {
+        require __DIR__.'/../src/'.str_replace('\\', '/', substr($class, strlen($prefix))).'.php';
+    }
+});
+
+const USAGE = <<<TXT
+    Usage:
+      bin/deploy ship <github-login> [--issue=N]   Deploy to production. Prints the postmortem.
+      bin/deploy render                            Rebuild README.md and the SVGs from the current state.
+      bin/deploy simulate <count> [--seed=N]       Fake a few deploys, to see what chaos looks like.
+
+    Options:
+      --root=DIR   Where README.md, assets/ and data/ live (default: the repository).
+
+    TXT;
+
+$args = array_slice($argv, 1);
+$options = [];
+foreach ($args as $i => $arg) {
+    if (preg_match('/^--([a-z]+)=(.*)$/', $arg, $m)) {
+        $options[$m[1]] = $m[2];
+        unset($args[$i]);
+    }
+}
+$args = array_values($args);
+$command = $args[0] ?? null;
+
+$root = rtrim($options['root'] ?? dirname(__DIR__), '/');
+$repository = getenv('GITHUB_REPOSITORY') ?: 'twispr/twispr';
+$glyphs = dirname(__DIR__).'/data/glyphs.json';
+$prod = new Production($root.'/data/production.json');
+$now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+
+$publish = function () use ($prod, $root, $repository, $glyphs): void {
+    @mkdir($root.'/data', 0o755, true);
+    @mkdir($root.'/assets', 0o755, true);
+    $prod->save();
+    file_put_contents($root.'/assets/status.svg', (new StatusCard($glyphs))->render($prod));
+    file_put_contents($root.'/assets/deploy.svg', (new DeployButton($glyphs))->render());
+    file_put_contents($root.'/README.md', (new Readme($repository))->render($prod));
+};
+
+$output = function (array $values): void {
+    $file = getenv('GITHUB_OUTPUT');
+    if (!$file) {
+        return;
+    }
+    foreach ($values as $key => $value) {
+        file_put_contents($file, sprintf("%s=%s\n", $key, str_replace("\n", ' ', (string) $value)), FILE_APPEND);
+    }
+};
+
+switch ($command) {
+    case 'ship':
+        $user = $args[1] ?? '';
+        // GitHub logins: letters, digits and single hyphens, 39 characters at most.
+        if (!preg_match('/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/', $user)) {
+            fwrite(STDERR, "That doesn't look like a GitHub login.\n");
+            exit(1);
+        }
+        $issue = isset($options['issue']) ? (int) $options['issue'] : null;
+        $random = new Randomizer();
+        $postmortem = new Postmortem($repository);
+
+        if (($wait = $prod->cooldown($user, $now)) > 0) {
+            echo $postmortem->freeze($user, $wait);
+            $output(['result' => 'freeze']);
+            exit(0);
+        }
+
+        $deploy = $prod->deploy($user, $issue, $random, $now);
+        $publish();
+        echo $postmortem->deployed($deploy, $prod, $random);
+        $output([
+            'result' => 'deployed',
+            'outcome' => $deploy->outcome->value,
+            'color' => ltrim($deploy->outcome->color(), '#'),
+            'commit' => sprintf('deploy #%d by @%s: %s', $deploy->number, $user, strtolower($deploy->outcome->label())),
+        ]);
+        exit(0);
+
+    case 'render':
+        $publish();
+        exit(0);
+
+    case 'simulate':
+        $count = max(1, (int) ($args[1] ?? 20));
+        $random = new Randomizer(new Mt19937((int) ($options['seed'] ?? 1)));
+        $crowd = ['octocat', 'mira-dev', 'dev42', 'sam-ships', 'yolo-ops', 'nightly-nina', 'legacy-larry', 'tabs-not-spaces', 'git-push-force', 'php-pierre'];
+        for ($i = 0; $i < $count; $i++) {
+            $prod->deploy($crowd[$random->getInt(0, count($crowd) - 1)], 1000 + $i, $random, $now->modify(sprintf('-%d minutes', ($count - $i) * 7)));
+        }
+        $publish();
+        printf("%d deploys simulated in %s\n", $count, $root);
+        exit(0);
+
+    default:
+        fwrite(STDERR, USAGE);
+        exit($command === null || $command === 'help' ? 0 : 1);
+}
