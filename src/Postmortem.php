@@ -19,7 +19,7 @@ final class Postmortem
         $lines = [
             sprintf('### Deploy #%d: %s', $deploy->number, $o->label()),
             '',
-            sprintf('@%s shipped to production on a Friday at 17:59.', $deploy->user),
+            sprintf('Deployed by @%s, Friday 17:59.', $deploy->user),
             '',
             '> '.$deploy->cause,
             '',
@@ -27,17 +27,13 @@ final class Postmortem
             '|---|---|',
             '| Status | '.$o->status().' |',
             '| Downtime | '.Format::duration($deploy->downtime).' |',
-            '| Users affected | '.($deploy->usersAffected === 0 ? '0 (that we know of)' : Format::number($deploy->usersAffected)).' |',
+            '| Users affected | '.Format::number($deploy->usersAffected).' |',
             '| Uptime now | '.Format::percent($prod->uptime()).' |',
             '',
         ];
 
         if ($o->isGood()) {
-            $lines[] = '**Lessons learned**';
-            $lines[] = '';
-            $lines[] = $o === Outcome::Miracle
-                ? 'None. Nobody will ever be able to reproduce this.'
-                : "None. Keep an eye on it anyway, it's still Friday.";
+            $lines[] = 'No action items.';
         } else {
             $lines[] = '**Action items**';
             $lines[] = '';
@@ -49,13 +45,11 @@ final class Postmortem
         $rank = $prod->blameRank($deploy->user);
         if ($rank !== null && $rank <= 5 && !$o->isGood()) {
             $lines[] = '';
-            $lines[] = $rank === 1
-                ? 'You are now **#1 in the hall of blame**. Congratulations, I guess.'
-                : sprintf('You are now **#%d in the hall of blame**.', $rank);
+            $lines[] = sprintf("You're now #%d in the hall of blame.", $rank);
         }
 
         $lines[] = '';
-        $lines[] = sprintf('The status page is updated: https://github.com/%s', explode('/', $this->repository)[0]);
+        $lines[] = sprintf('Status page: https://github.com/%s', explode('/', $this->repository)[0]);
 
         return implode("\n", $lines)."\n";
     }
@@ -63,11 +57,9 @@ final class Postmortem
     public function freeze(string $user, int $wait): string
     {
         return implode("\n", [
-            '### Change freeze',
+            '### Not deployed',
             '',
-            sprintf('@%s, you shipped less than two minutes ago. Let the dashboards breathe and try again in %d seconds.', $user, $wait),
-            '',
-            'Nothing was deployed. This issue is closed.',
+            sprintf('@%s, you already deployed less than two minutes ago. Try again in %d seconds.', $user, $wait),
         ])."\n";
     }
 }

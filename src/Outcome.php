@@ -14,7 +14,7 @@ enum Outcome: string
     case Outage = 'outage';
     case Miracle = 'miracle';
 
-    /** Chance out of 100. It's Friday, 17:59. The odds are what they are. */
+    /** Chance out of 100. */
     public function weight(): int
     {
         return match ($this) {

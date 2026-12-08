@@ -110,7 +110,7 @@ final class Production
         return $this->recent[array_key_last($this->recent) ?? -1] ?? null;
     }
 
-    /** As if every deploy were one day of production. Friday, every day. */
+    /** Each deploy counts as one day of production. */
     public function uptime(): float
     {
         return $this->total === 0 ? 100.0 : 100 * (1 - $this->downtime / ($this->total * 1440));
