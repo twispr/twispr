@@ -1,34 +1,34 @@
-<a href="https://github.com/twispr/twispr/issues/new?title=Deploy%20to%20production&amp;body=You%20are%20about%20to%20deploy%20to%20production.%0A%0AIt%20is%20Friday%2C%2017%3A59.%20The%20tests%20are%20somewhere.%20Probably.%0A%0APress%20%2A%2ACreate%2A%2A%20to%20ship.%20Don%27t%20change%20anything%2C%20the%20bot%20only%20reads%20the%20title.%0AYour%20postmortem%20arrives%20in%20about%20thirty%20seconds."><img src="assets/status.svg?v=0" width="100%" alt="Status of twispr/production: All systems operational. Uptime 100.00% over 0 deploys."></a>
+<a href="https://github.com/twispr/twispr/issues/new?title=Deploy%20to%20production&amp;body=You%27re%20about%20to%20deploy%20to%20production.%20It%27s%20Friday%2C%2017%3A59.%0A%0AClick%20%2A%2ACreate%2A%2A%20to%20ship%20it.%20Keep%20the%20title%20as%20it%20is%2C%20it%27s%20the%20only%20thing%20the%20bot%20reads.%0AYour%20postmortem%20will%20be%20posted%20here%20about%2030%20seconds%20later."><img src="assets/status.svg?v=0" width="100%" alt="Status of twispr/production: All systems operational. Uptime 100.00% over 0 deploys."></a>
 
 <p align="center">
-  <a href="https://github.com/twispr/twispr/issues/new?title=Deploy%20to%20production&amp;body=You%20are%20about%20to%20deploy%20to%20production.%0A%0AIt%20is%20Friday%2C%2017%3A59.%20The%20tests%20are%20somewhere.%20Probably.%0A%0APress%20%2A%2ACreate%2A%2A%20to%20ship.%20Don%27t%20change%20anything%2C%20the%20bot%20only%20reads%20the%20title.%0AYour%20postmortem%20arrives%20in%20about%20thirty%20seconds."><img src="assets/deploy.svg" width="360" alt="Deploy to production"></a>
+  <a href="https://github.com/twispr/twispr/issues/new?title=Deploy%20to%20production&amp;body=You%27re%20about%20to%20deploy%20to%20production.%20It%27s%20Friday%2C%2017%3A59.%0A%0AClick%20%2A%2ACreate%2A%2A%20to%20ship%20it.%20Keep%20the%20title%20as%20it%20is%2C%20it%27s%20the%20only%20thing%20the%20bot%20reads.%0AYour%20postmortem%20will%20be%20posted%20here%20about%2030%20seconds%20later."><img src="assets/deploy.svg" width="360" alt="Deploy to production"></a>
 </p>
 
 <p align="center">
-  It's Friday, 17:59. Press the button, create the issue, and GitHub Actions ships it to my production.<br>
-  A bot replies with the postmortem about thirty seconds later. The status page remembers who did it.
+  Click the button, submit the issue that opens, and a GitHub Action deploys to my production.<br>
+  It's always Friday 17:59 here, so expect the worst. The bot posts a postmortem on your issue about 30 seconds later.
 </p>
 
 ## Recent deploys
 
-Nobody has deployed yet. Be the first to break it.
+Nobody has deployed yet.
 
 
-## Who runs this production
+## About me
 
-I'm Julien, a web developer in the south of France, near Perpignan. I build with Symfony, Turbo, Stimulus, Vue and Tailwind, and I run the code side of [twini](https://agencetwini.fr), a small agency. I keep PHP 8.0 to 8.5 installed because old projects never die, and I look after my own servers.
+I'm Julien, a web developer near Perpignan, in the south of France. I co-run [twini](https://agencetwini.fr), a small web agency, and I write most of its code, in Symfony with Turbo and Stimulus, Vue when a screen needs it, and Tailwind.
 
-For the record, I never deploy on Fridays. This repository is the exception.
+I still have every PHP version from 8.0 to 8.5 installed, because clients keep bringing me old projects. I also host and maintain our servers myself.
 
 <details>
 <summary>How it works</summary>
 
-The button opens a prefilled issue. A [GitHub Actions workflow](.github/workflows/production.yml) picks it up and runs [`bin/deploy`](bin/deploy), plain PHP 8.3 with no dependencies. It rolls the outcome, commits the new state of production, posts the postmortem and closes the issue.
+The button opens a prefilled issue. A [GitHub Actions workflow](.github/workflows/production.yml) runs [`bin/deploy`](bin/deploy), plain PHP 8.3 with no dependencies. It picks an outcome, commits the new state of production, posts the postmortem and closes the issue.
 
-The odds are fixed: shipped 38%, rolled back 27%, incident 23%, outage 10%, miracle 2%. One deploy per person every two minutes.
+Odds per deploy are 38% shipped, 27% rolled back, 23% incident, 10% outage and 2% miracle. Each person can deploy once every two minutes.
 
-The status page is an SVG rebuilt on every deploy. It loads no font: each letter is a Geist Mono outline drawn once and placed with `<use>`, so it looks the same on every machine.
+The status page is an SVG regenerated on every deploy. It doesn't load any font. Each letter is a Geist Mono outline, defined once in the file and placed with `<use>`, so it renders the same on every machine.
 
 </details>
 
-Say hi at coucou@agencetwini.fr.
+You can reach me at coucou@agencetwini.fr.
