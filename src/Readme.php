@@ -49,9 +49,7 @@ final class Readme
             {$this->hallOfBlame($prod)}
             ## About me
 
-            I'm Julien, a web developer near Perpignan, in the south of France. I co-run [twini](https://agencetwini.fr), a small web agency, and I write most of its code, in Symfony with Turbo and Stimulus, Vue when a screen needs it, and Tailwind.
-
-            I still have every PHP version from 8.0 to 8.5 installed, because clients keep bringing me old projects. I also host and maintain our servers myself.
+            I'm Julien, a web developer near Perpignan, in the south of France. I co-run [twini](https://agencetwini.fr), a small web agency.
 
             <details>
             <summary>How it works</summary>
