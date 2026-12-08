@@ -1,0 +1,59 @@
+name: production
+
+# Someone pressed the button. Ship it.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+# One deploy at a time, in order. Even production has limits.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: startsWith(github.event.issue.title, 'deploy') && github.event.issue.user.type != 'Bot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      DEPLOYER: ${{ github.event.issue.user.login }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ship it
+        id: ship
+        run: php bin/deploy ship "$DEPLOYER" --issue="$ISSUE" > postmortem.md
+
+      - name: Commit the new state of production
+        if: steps.ship.outputs.result == 'deployed'
+        env:
+          MESSAGE: ${{ steps.ship.outputs.commit }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets data/production.json
+          git commit -m "$MESSAGE"
+          git pull --rebase
+          git push
+
+      - name: Post the postmortem and close the issue
+        env:
+          RESULT: ${{ steps.ship.outputs.result }}
+          OUTCOME: ${{ steps.ship.outputs.outcome }}
+          COLOR: ${{ steps.ship.outputs.color }}
+        run: |
+          gh issue comment "$ISSUE" --body-file postmortem.md
+          if [ "$RESULT" = "deployed" ]; then
+            gh label create "$OUTCOME" --color "$COLOR" --force > /dev/null
+            gh issue edit "$ISSUE" --add-label "$OUTCOME"
+            gh issue close "$ISSUE" --reason completed
+          else
+            gh issue close "$ISSUE" --reason "not planned"
+          fi
