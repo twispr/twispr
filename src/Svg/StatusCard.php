@@ -44,7 +44,7 @@ final class StatusCard
 
         $quote = $last
             ? $g->text('>', self::PAD, 222, 21, $color, 700).$g->text($last->cause, self::PAD + 30, 222, 21, self::TEXT)
-            : $g->text('No deploys yet. Production has never been this stable.', self::PAD, 222, 21, self::MUTED);
+            : $g->text('No deploys yet.', self::PAD, 222, 21, self::MUTED);
 
         $metrics = [
             [Format::percent($prod->uptime()), 'uptime'],
