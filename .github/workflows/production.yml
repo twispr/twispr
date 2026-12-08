@@ -1,6 +1,6 @@
 name: production
 
-# Someone pressed the button. Ship it.
+# Runs when someone opens an issue from the deploy button.
 on:
   issues:
     types: [opened]
@@ -9,7 +9,7 @@ permissions:
   contents: write
   issues: write
 
-# One deploy at a time, in order. Even production has limits.
+# Deploys run one after another, so two runs never write the state file at once.
 concurrency:
   group: production
   cancel-in-progress: false
