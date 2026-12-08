@@ -22,7 +22,7 @@ const USAGE = <<<TXT
     Usage:
       bin/deploy ship <github-login> [--issue=N]   Deploy to production. Prints the postmortem.
       bin/deploy render                            Rebuild README.md and the SVGs from the current state.
-      bin/deploy simulate <count> [--seed=N]       Fake a few deploys, to see what chaos looks like.
+      bin/deploy simulate <count> [--seed=N]       Simulate deploys with fake users, for testing.
 
     Options:
       --root=DIR   Where README.md, assets/ and data/ live (default: the repository).
